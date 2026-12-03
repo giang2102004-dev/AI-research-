@@ -1,0 +1,26 @@
+{
+  "name": "greencompute-site",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Net Zero or AI Supremacy? Carbon, Water and Permitting Gaps in Indonesia's AI-Driven Data-Centre Expansion — project website",
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "npx serve@14 out",
+    "test": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON lib/scorer.test.ts"
+  },
+  "dependencies": {
+    "next": "^15.5.9",
+    "react": "^19.1.4",
+    "react-dom": "^19.1.4"
+  },
+  "devDependencies": {
+    "@types/node": "^22.15.0",
+    "@types/react": "^19.1.0",
+    "@types/react-dom": "^19.1.0",
+    "typescript": "^5.8.3"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
