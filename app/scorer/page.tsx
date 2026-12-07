@@ -1,5 +1,7 @@
 import type { Metadata } from 'next';
-import { Scorer, TestCases } from '@/components/Scorer';
+import { TestCases } from '@/components/Scorer';
+import { AppShowcase } from '@/components/AppShowcase';
+import { ScorerPhone } from '@/components/AppPhones';
 import { Cite } from '@/components/Cite';
 import { CARBON_KNOCKOUT_G, QUALITY, WEIGHTS, type Procurement } from '@/lib/scorer';
 
@@ -17,11 +19,20 @@ export default function GreenComputePage() {
         <h1>Score a facility the way a regulator would</h1>
         <p className="lede">
           A proposed rating for Indonesian data centres. Gates come first, so a site cannot buy its way to Gold with
-          certificates or hide behind missing data. Try your own numbers or start from an example.
+          certificates or hide behind missing data. In the app you can enter your own numbers or start from an example.
         </p>
       </div>
       <div className="wrap" style={{ paddingBottom: 64 }}>
-        <Scorer />
+        <AppShowcase
+          phone={<ScorerPhone />}
+          title="What you can do in the scorer"
+          points={[
+            'Enter a facility’s PUE, WUE, grid carbon, clean-power procurement and disclosure.',
+            'See its grade, Gold to Not rated, with the reason for any gate or knockout.',
+            'Check the four weighted pillars: carbon, water, PUE and governance.',
+            'Start from test sites such as a coal-grid site, Batam or a certificates-only claim.',
+          ]}
+        />
       </div>
 
       <section className="section">
@@ -87,7 +98,7 @@ export default function GreenComputePage() {
           <h2>Stress test: the v2 loopholes</h2>
           <p className="lede" style={{ maxWidth: '62ch' }}>
             Our first version could give Gold to a site that disclosed nothing, or Silver to a coal-only site. Each case
-            below is scored by the same code that runs the tool above.
+            below is scored by the same rules the app uses.
           </p>
           <TestCases />
         </div>
