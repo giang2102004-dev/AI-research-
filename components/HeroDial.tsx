@@ -22,7 +22,7 @@ export function HeroDial() {
           Scope 2 carbon a year from the pipeline, if it runs at 70% load
         </p>
         <div className="dial-figure" aria-live="polite" aria-atomic="true">
-          {fmt(co2, 1)}
+          <span translate="no">{fmt(co2, 1)}</span>
           <small>Mt CO₂</small>
         </div>
         <p className="dial-caption">
@@ -56,11 +56,11 @@ export function HeroDial() {
         </p>
         <div className="dial-side">
           <div>
-            <b>{fmt(power, 1)}</b>
+            <b><span translate="no">{fmt(power, 1)}</span></b>
             <span>TWh of electricity a year</span>
           </div>
           <div>
-            <b>{fmt(water, 1)}</b>
+            <b><span translate="no">{fmt(water, 1)}</span></b>
             <span>billion litres of cooling water a year</span>
           </div>
         </div>

@@ -4,6 +4,7 @@ import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 
 export const NAV = [
+  { href: '/', label: 'Home' },
   { href: '/simulator/', label: 'Simulator' },
   { href: '/scorer/', label: 'Scorer' },
   { href: '/registry/', label: 'Registry' },
@@ -23,7 +24,7 @@ export function SiteHeader() {
   return (
     <header className="site-header">
       <div className="wrap">
-        <Link href="/" className="brand" aria-label="GreenCompute, home">
+        <Link href="/" className="brand notranslate" translate="no" aria-label="GreenCompute, home">
           <BrandMark />
           GreenCompute
         </Link>

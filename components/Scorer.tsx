@@ -39,7 +39,7 @@ export function GradeStamp({ grade, total }: { grade: Grade; total: number | nul
   return (
     <div className={`stamp ${grade.replace(' ', '-')}`} role="status" aria-live="polite">
       <b>{grade}</b>
-      <span>{total === null ? 'No score' : `${fmt(total, 1)} / 100`}</span>
+      <span translate="no">{total === null ? 'No score' : `${fmt(total, 1)} / 100`}</span>
     </div>
   );
 }
@@ -183,9 +183,9 @@ export function Scorer() {
             <GradeStamp grade={r.grade} total={r.total} />
             <div className="small" style={{ flex: '1 1 220px' }}>
               <div>
-                Effective intensity: <strong>{Math.round(r.effectiveEf)} g/kWh</strong>
+                Effective intensity: <strong><span translate="no">{Math.round(r.effectiveEf)}</span> g/kWh</strong>
               </div>
-              <div>Market-based report would show: {Math.round(r.marketEf)} g/kWh</div>
+              <div>Market-based report would show: <span translate="no">{Math.round(r.marketEf)}</span> g/kWh</div>
               <div>Carbon line: {CARBON_KNOCKOUT_G} g/kWh</div>
             </div>
           </div>
@@ -223,7 +223,7 @@ export function Scorer() {
                     <div className="bar-track">
                       <div className={`bar-fill ${cls}`} style={{ width: `${r.pillars![k]}%` }} />
                     </div>
-                    <div className="bar-val">{fmt(r.pillars![k], 0)}</div>
+                    <div className="bar-val"><span translate="no">{fmt(r.pillars![k], 0)}</span></div>
                   </div>
                 ))}
               </div>

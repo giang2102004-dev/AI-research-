@@ -193,7 +193,7 @@ export function Landing() {
             <WaterScene id={scn} />
             <div className="scene-card">
               <p className="muted-s">Cooling water, {HERO_MW.toLocaleString('en-US')} MW pipeline</p>
-              <p className="disp-m">{fmt(cur.r.water, 1)} billion L</p>
+              <p className="disp-m"><span translate="no">{fmt(cur.r.water, 1)}</span> billion L</p>
               <p className="muted-s">a year at 70% load</p>
             </div>
           </div>
@@ -231,15 +231,15 @@ export function Landing() {
                 })}
               </div>
               <div className="ph-stats">
-                <div><p className="muted-xs">Electricity</p><p className="b15">{fmt(cur.r.eTotal, 1)} TWh</p></div>
-                <div><p className="muted-xs">PUE</p><p className="b15">{cur.s.pue.toFixed(2)}</p></div>
+                <div><p className="muted-xs">Electricity</p><p className="b15"><span translate="no">{fmt(cur.r.eTotal, 1)}</span> TWh</p></div>
+                <div><p className="muted-xs">PUE</p><p className="b15"><span translate="no">{cur.s.pue.toFixed(2)}</span></p></div>
                 <div><p className="muted-xs">WUE</p><p className="b15">{cur.s.wue} L</p></div>
               </div>
               <div className="ph-body">
                 <p className="b14">Scope 2 emissions, 2030 pipeline</p>
                 <div className="ph-card">
                   <div className="ph-big">
-                    <span className="disp-l">{fmt(cur.r.co2, 1)}</span>
+                    <span className="disp-l"><span translate="no">{fmt(cur.r.co2, 1)}</span></span>
                     <span className="b14">Mt CO₂ a year</span>
                   </div>
                   <p className="b12" style={{ color: scn === 'A' ? '#4f5f58' : '#14804a' }}>
@@ -319,20 +319,20 @@ export function Landing() {
                 <div className="ph-card" style={{ marginTop: 18 }}>
                   <p className="muted-xs">Business as usual, location-based Scope 2</p>
                   <p className="disp-l" style={{ fontSize: 32 }}>
-                    {fmt(sim[0].r.co2, 1)} <span className="b14">Mt CO₂</span>
+                    <span translate="no">{fmt(sim[0].r.co2, 1)}</span> <span className="b14">Mt CO₂</span>
                   </p>
                 </div>
                 <div className="bar-list">
                   {sim.map(({ s, r }) => (
                     <div key={s.id}>
-                      <div className="bar-head"><span>{s.id} · {s.short}</span><span>{fmt(r.co2, 1)} Mt</span></div>
+                      <div className="bar-head"><span>{s.id} · {s.short}</span><span><span translate="no">{fmt(r.co2, 1)}</span> Mt</span></div>
                       <Bar w={(r.co2 / simMax) * 100} color={SC_COLOR[s.id]} />
                     </div>
                   ))}
                 </div>
                 <div className="two-up">
-                  <div><p className="muted-xs">Electricity</p><p className="b15">{fmt(sim[0].r.eTotal, 1)} TWh</p></div>
-                  <div><p className="muted-xs">Cooling water</p><p className="b15">{fmt(sim[0].r.water, 1)} bn L</p></div>
+                  <div><p className="muted-xs">Electricity</p><p className="b15"><span translate="no">{fmt(sim[0].r.eTotal, 1)}</span> TWh</p></div>
+                  <div><p className="muted-xs">Cooling water</p><p className="b15"><span translate="no">{fmt(sim[0].r.water, 1)}</span> bn L</p></div>
                 </div>
               </div>
             </div>
@@ -376,7 +376,7 @@ export function Landing() {
                       <div key={k}>
                         <div className="bar-head small-h">
                           <span>{k === 'pue' ? 'PUE' : k[0].toUpperCase() + k.slice(1)} ×{WEIGHTS[k]}</span>
-                          <span>{fmt(sc.pillars![k], 0)} / 100</span>
+                          <span><span translate="no">{fmt(sc.pillars![k], 0)}</span> / 100</span>
                         </div>
                         <Bar w={sc.pillars![k]} color={lvl(sc.pillars![k])} h={7} />
                       </div>
@@ -481,7 +481,7 @@ export function Landing() {
           </div>
           <div>
             <svg width="104" height="96" viewBox="0 0 104 96" aria-hidden="true"><circle cx="52" cy="50" r="42" fill="#ebe6dc" /><rect x="28" y="30" width="12" height="44" fill="#3c3f44" /><rect x="48" y="40" width="12" height="34" fill="#4b4f55" /><rect x="20" y="66" width="64" height="12" rx="2" fill="#6b7078" /><circle cx="34" cy="20" r="9" fill="#a3a19c" /><circle cx="46" cy="14" r="7" fill="#b9b6b0" /><circle cx="56" cy="28" r="7" fill="#b9b6b0" /></svg>
-            <p className="disp-num">{fmt(hero[0].r.co2, 1)} Mt</p>
+            <p className="disp-num"><span translate="no">{fmt(hero[0].r.co2, 1)}</span> Mt</p>
             <p className="num-cap">of CO₂ a year from that pipeline under business as usual.</p>
           </div>
           <div>
@@ -570,7 +570,7 @@ export function Landing() {
                   return (
                     <>
                       <div className="ring sm" style={{ background: `conic-gradient(#7d8b97 0 ${r.total}%, #e7eee9 0 100%)` }}>
-                        <div className="ring-in"><div><p className="disp-xl" style={{ fontSize: 38 }}>{Math.round(r.total ?? 0)}</p><p className="muted-xs">of 100</p></div></div>
+                        <div className="ring-in"><div><p className="disp-xl" style={{ fontSize: 38 }}><span translate="no">{Math.round(r.total ?? 0)}</span></p><p className="muted-xs">of 100</p></div></div>
                       </div>
                       <p className="ring-tier" style={{ color: '#55636f' }}>{r.grade}</p>
                       <div className="ph-card b12" style={{ marginTop: 12, lineHeight: 1.45 }}>

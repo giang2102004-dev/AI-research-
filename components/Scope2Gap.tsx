@@ -21,21 +21,21 @@ export function HyperscalerBars() {
         {COMPANIES.map((c) => (
           <div key={c.name} style={{ display: 'grid', gap: 6 }}>
             <div className="bar-name">
-              {c.name} <span className="small">({fmt(c.loc / c.mkt, 1)}× gap)</span>
+              {c.name} <span className="small">(<span translate="no">{fmt(c.loc / c.mkt, 1)}</span>× gap)</span>
             </div>
             <div className="bar-row" style={{ gridTemplateColumns: '120px minmax(0,1fr) 72px' }}>
               <span className="small">Location-based</span>
               <div className="bar-track">
                 <div className="bar-fill coal" style={{ width: `${(c.loc / MAX) * 100}%` }} />
               </div>
-              <span className="bar-val">{fmt(c.loc / 1e6, 2)}</span>
+              <span className="bar-val"><span translate="no">{fmt(c.loc / 1e6, 2)}</span></span>
             </div>
             <div className="bar-row" style={{ gridTemplateColumns: '120px minmax(0,1fr) 72px' }}>
               <span className="small">Market-based</span>
               <div className="bar-track">
                 <div className="bar-fill C" style={{ width: `${(c.mkt / MAX) * 100}%` }} />
               </div>
-              <span className="bar-val">{fmt(c.mkt / 1e6, 2)}</span>
+              <span className="bar-val"><span translate="no">{fmt(c.mkt / 1e6, 2)}</span></span>
             </div>
           </div>
         ))}
@@ -82,11 +82,11 @@ export function DualReportingExample() {
           <tbody>
             <tr>
               <th scope="row">Location-based Scope 2</th>
-              <td className="r">{Math.round(loc).toLocaleString('en-US')} t</td>
+              <td className="r"><span translate="no">{Math.round(loc).toLocaleString('en-US')}</span> t</td>
             </tr>
             <tr>
               <th scope="row">Market-based Scope 2 (2015 rules)</th>
-              <td className="r">{Math.round(mkt).toLocaleString('en-US')} t</td>
+              <td className="r"><span translate="no">{Math.round(mkt).toLocaleString('en-US')}</span> t</td>
             </tr>
             <tr>
               <th scope="row">Claimed renewable share</th>

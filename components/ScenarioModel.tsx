@@ -192,7 +192,7 @@ export function ScenarioModel() {
             </div>
           </div>
           <p className="figure-label" id="fig2">
-            Figure 2. {m.label}, {m.unit}, for {Math.round(effectiveMw).toLocaleString('en-US')} MW at {Math.round(lf * 100)}% load. Whiskers: 50–90% load.
+            Figure 2. {m.label}, {m.unit}, for <span translate="no">{Math.round(effectiveMw).toLocaleString('en-US')}</span> MW at <span translate="no">{Math.round(lf * 100)}</span>% load. Whiskers: 50–90% load.
           </p>
           <div className="bars" aria-describedby="fig2">
             {rows.map(({ s, r, lo, hi }) => (
@@ -209,9 +209,9 @@ export function ScenarioModel() {
                   />
                 </div>
                 <div className="bar-val">
-                  {fmt(r[metric], m.digits)}
+                  <span translate="no">{fmt(r[metric], m.digits)}</span>
                   <span className="small" style={{ display: 'block', fontWeight: 400 }}>
-                    {fmt(lo[metric], m.digits)}–{fmt(hi[metric], m.digits)}
+                    <span translate="no">{fmt(lo[metric], m.digits)}</span>–<span translate="no">{fmt(hi[metric], m.digits)}</span>
                   </span>
                 </div>
               </div>
@@ -240,13 +240,13 @@ export function ScenarioModel() {
                   <th scope="row">
                     {s.id}. {s.short}
                   </th>
-                  <td className="r">{p.pue.toFixed(2)}</td>
-                  <td className="r">{p.wue.toFixed(2)}</td>
-                  <td className="r">{p.ef.toFixed(3)}</td>
-                  <td className="r">{fmt(r.eTotal)}</td>
-                  <td className="r">{fmt(r.co2)}</td>
-                  <td className="r">{fmt(r.water)}</td>
-                  <td className="r">{fmt((r.co2 / GRID_EMISSIONS_2025_MT) * 100, 1)}%</td>
+                  <td className="r"><span translate="no">{p.pue.toFixed(2)}</span></td>
+                  <td className="r"><span translate="no">{p.wue.toFixed(2)}</span></td>
+                  <td className="r"><span translate="no">{p.ef.toFixed(3)}</span></td>
+                  <td className="r"><span translate="no">{fmt(r.eTotal)}</span></td>
+                  <td className="r"><span translate="no">{fmt(r.co2)}</span></td>
+                  <td className="r"><span translate="no">{fmt(r.water)}</span></td>
+                  <td className="r"><span translate="no">{fmt((r.co2 / GRID_EMISSIONS_2025_MT) * 100, 1)}</span>%</td>
                 </tr>
               ))}
             </tbody>

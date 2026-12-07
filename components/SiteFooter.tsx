@@ -46,6 +46,26 @@ export function SiteFooter() {
           </ul>
         </div>
       </div>
+      <div className="wrap ref-wrap">
+        <a className="ref-card" href="https://www.esdm.go.id/" target="_blank" rel="noopener noreferrer">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img className="ref-qr" src="/esdm-qr.svg" alt="QR code linking to esdm.go.id" width={112} height={112} />
+          <span className="ref-body">
+            <span className="ref-kicker">Official Energy Data Reference</span>
+            <span className="ref-title">
+              esdm.go.id — Ministry of Energy &amp; Mineral Resources
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                <path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5" />
+              </svg>
+            </span>
+            <span className="ref-text">
+              Scan to visit Indonesia&rsquo;s Ministry of Energy &amp; Mineral Resources (ESDM) for official grid and
+              renewable energy policy updates.
+            </span>
+            <span className="sr-only"> (opens in a new tab)</span>
+          </span>
+        </a>
+      </div>
       <p className="fine">
         Capacity: Tenggara Strategics 2026; PLN via S&amp;P Global. Grid: Ember, Climate Analytics, ESDM. Efficiency:
         Uptime Institute, LBNL, CNDCP. Last updated {SITE.updated}.
