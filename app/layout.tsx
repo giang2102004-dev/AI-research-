@@ -1,23 +1,20 @@
 import type { Metadata, Viewport } from 'next';
-import { Figtree, Unbounded } from 'next/font/google';
+// Fonts are self-hosted from npm (Fontsource) instead of next/font/google:
+// next/font/google downloads from Google at build time and crashed on Vercel
+// ("Cannot read properties of null (reading '1')") for Unbounded.
+import '@fontsource/unbounded/400.css';
+import '@fontsource/unbounded/500.css';
+import '@fontsource/unbounded/600.css';
+import '@fontsource/figtree/400.css';
+import '@fontsource/figtree/500.css';
+import '@fontsource/figtree/600.css';
+import '@fontsource/figtree/700.css';
 import './globals.css';
+import './greebo.css';
 import { SiteHeader } from '@/components/SiteHeader';
 import { SiteFooter } from '@/components/SiteFooter';
+import { Greebo } from '@/components/Greebo';
 import { SITE } from '@/lib/site';
-
-const unbounded = Unbounded({
-  subsets: ['latin'],
-  weight: ['400', '500', '600'],
-  variable: '--font-unbounded',
-  display: 'swap',
-});
-
-const figtree = Figtree({
-  subsets: ['latin'],
-  weight: ['400', '500', '600', '700'],
-  variable: '--font-figtree',
-  display: 'swap',
-});
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE.url),
@@ -44,7 +41,10 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={`${unbounded.variable} ${figtree.variable}`}>
+    <html
+      lang="en"
+      style={{ '--font-unbounded': "'Unbounded'", '--font-figtree': "'Figtree'" } as React.CSSProperties}
+    >
       <body>
         <a className="skip-link" href="#main">
           Skip to content
@@ -52,6 +52,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <SiteHeader />
         <main id="main">{children}</main>
         <SiteFooter />
+        <Greebo />
       </body>
     </html>
   );
