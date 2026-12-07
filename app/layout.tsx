@@ -14,6 +14,7 @@ import './greebo.css';
 import { SiteHeader } from '@/components/SiteHeader';
 import { SiteFooter } from '@/components/SiteFooter';
 import { Greebo } from '@/components/Greebo';
+import { TopBar } from '@/components/TopBar';
 import { SITE } from '@/lib/site';
 
 export const metadata: Metadata = {
@@ -43,12 +44,22 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html
       lang="en"
+      suppressHydrationWarning
       style={{ '--font-unbounded': "'Unbounded'", '--font-figtree': "'Figtree'" } as React.CSSProperties}
     >
+      <head>
+        {/* Apply the saved light/dark choice before the page paints. */}
+        <script
+          dangerouslySetInnerHTML={{
+            __html: "try{if(localStorage.getItem('gc-theme')==='dark')document.documentElement.dataset.theme='dark'}catch(e){}",
+          }}
+        />
+      </head>
       <body>
         <a className="skip-link" href="#main">
           Skip to content
         </a>
+        <TopBar />
         <SiteHeader />
         <main id="main">{children}</main>
         <SiteFooter />
