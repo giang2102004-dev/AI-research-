@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
-import { ScenarioModel } from '@/components/ScenarioModel';
+import { AppShowcase } from '@/components/AppShowcase';
+import { SimPhone } from '@/components/AppPhones';
 import { Cite } from '@/components/Cite';
 import { SCENARIOS } from '@/lib/model';
 
@@ -16,12 +17,21 @@ export default function ModelPage() {
         <p className="eyebrow">Pipeline simulator</p>
         <h1>What the AI-driven data-centre pipeline adds to the grid</h1>
         <p className="lede">
-          Three futures for the same pipeline. Change the size, the load and any assumption, and every figure updates.
-          The defaults are the values in our report.
+          The simulator in the GreenCompute app compares three futures for the same pipeline. Change the size, the load
+          or any assumption, and every figure updates. The defaults are the values in our report.
         </p>
       </div>
       <div className="wrap" style={{ paddingBottom: 64 }}>
-        <ScenarioModel />
+        <AppShowcase
+          phone={<SimPhone />}
+          title="What you can do in the simulator"
+          points={[
+            'Pick a pipeline size: 1,631 MW (2030), about 2,000 MW, or 4,280 MW (2035).',
+            'Compare business as usual, a 1.5°C-aligned grid and a GreenCompute Gold build side by side.',
+            'See electricity, Scope 2 CO₂ and cooling water for each scenario, with a 50–90% load range.',
+            'Adjust PUE, WUE, grid factor and load to test your own assumptions.',
+          ]}
+        />
       </div>
       <section className="section">
         <div className="wrap">
