@@ -2,13 +2,13 @@
 
 import Link from 'next/link';
 import { useState } from 'react';
-import { compute, DEFAULT_LF, fmt, PIPELINES, SCENARIOS, type ScenarioId } from '@/lib/model';
-import { score, TEST_CASES, WEIGHTS } from '@/lib/scorer';
-import { COLUMNS, FACILITIES, type Level } from '@/lib/registry';
+import { compute, DEFAULT_LF, fmt, SCENARIOS, type ScenarioId } from '@/lib/model';
+import { score, TEST_CASES } from '@/lib/scorer';
 import { BrandMark } from './SiteHeader';
+import { RegistryPhone, SC_COLOR, ScorerPhone, SimPhone } from './AppPhones';
+import { SITE } from '@/lib/site';
 
 const HERO_MW = 1631;
-const SC_COLOR: Record<ScenarioId, string> = { A: '#3c3f44', B: '#0f6b52', C: '#1f9d55' };
 
 /** What the landscape looks like under each scenario. */
 const SKY: Record<ScenarioId, { top: string; bot: string; smoke: number; haze: number; solar: number; glow: number; spin: boolean; led: string; reservoir: number; caption: string }> = {
@@ -113,42 +113,13 @@ function WaterScene({ id }: { id: ScenarioId }) {
   );
 }
 
-function Bar({ w, color, h = 10 }: { w: number; color: string; h?: number }) {
-  return (
-    <div className="mini-track" style={{ height: h }}>
-      <div className="mini-fill" style={{ width: `${Math.max(0, Math.min(100, w))}%`, background: color, height: h }} />
-    </div>
-  );
-}
-
-const dotStyle = (k: Level) =>
-  k === 'y' ? { background: '#1f9d55' } : k === 'p' ? { background: '#e0a032' } : { background: '#ffffff', boxShadow: 'inset 0 0 0 2px #c9d3ce' };
-
-const SCORER_PRESETS = [
-  { short: 'Coal grid', i: 0 },
-  { short: 'Batam', i: 1 },
-  { short: 'RECs only', i: 4 },
-];
-
 export function Landing() {
   const [scn, setScn] = useState<ScenarioId>('A');
-  const [cap, setCap] = useState(0);
-  const [fac, setFac] = useState(1);
 
   const hero = SCENARIOS.map((s) => ({ s, r: compute(HERO_MW, DEFAULT_LF, s) }));
   const cur = hero.find((x) => x.s.id === scn)!;
   const base = hero[0];
   const pct = ((cur.r.co2 - base.r.co2) / base.r.co2) * 100;
-
-  const capMw = PIPELINES[cap].mw;
-  const sim = SCENARIOS.map((s) => ({ s, r: compute(capMw, DEFAULT_LF, s) }));
-  const simMax = Math.max(...sim.map((x) => x.r.co2));
-
-  const preset = TEST_CASES[SCORER_PRESETS[fac].i].facility;
-  const sc = score(preset);
-  const ring = sc.grade === 'Gold' ? '#d4a514' : sc.grade === 'Silver' ? '#7d8b97' : sc.grade === 'Bronze' ? '#b87333' : '#d92d3a';
-  const tierColor = sc.grade === 'Gold' ? '#8a6a00' : sc.grade === 'Silver' ? '#55636f' : sc.grade === 'Bronze' ? '#8a4f1e' : '#c02633';
-  const lvl = (v: number) => (v >= 70 ? '#1f9d55' : v >= 35 ? '#d99a1e' : '#d92d3a');
 
   return (
     <div className="landing">
@@ -166,14 +137,14 @@ export function Landing() {
           See what Indonesia&rsquo;s AI boom costs the climate
         </h1>
         <p className="lp-lede rise" style={{ animationDelay: '0.2s' }}>
-          Simulate the data-centre pipeline, score a facility, and see what operators disclose. Free, open and built
-          on Indonesia&rsquo;s own grid data.
+          GreenCompute is a free app for simulating the data-centre pipeline, scoring a facility and seeing what
+          operators disclose, built on Indonesia&rsquo;s own grid data.
         </p>
         <div className="lp-ctas rise" style={{ animationDelay: '0.32s' }}>
-          <Link href="/simulator/" className="btn lp-btn-lg">
-            Run the simulator
-          </Link>
-          <Link href="/scorer/">Run a data centre? Score your facility</Link>
+          <a href={SITE.appUrl} className="btn lp-btn-lg" target="_blank" rel="noopener noreferrer">
+            Open the GreenCompute app
+          </a>
+          <a href="#tools">See what the app does</a>
         </div>
 
         <p className="lp-hint rise" style={{ animationDelay: '1.2s' }}>
@@ -301,41 +272,11 @@ export function Landing() {
               Pick a pipeline size and compare business as usual, a 1.5°C-aligned grid and a GreenCompute Gold build.
               Electricity, CO₂ and cooling water update as you go.
             </p>
-            <Link href="/simulator/" className="btn">Run the simulator</Link>
+            <Link href="/simulator/" className="btn">About the simulator</Link>
           </div>
           <div className="feature-visual">
             <div className="halo" style={{ background: 'radial-gradient(circle, #d6ecdf 0, transparent 70%)' }} />
-            <div className="phone phone-sm">
-              <div className="screen pad">
-                <div className="ph-top-s"><span>Pipeline simulator</span><span className="muted-s">70% load</span></div>
-                <div className="chip-row" role="group" aria-label="Pipeline size">
-                  {PIPELINES.map((p, i) => (
-                    <button key={p.mw} type="button" className="mini-chip" aria-pressed={i === cap} onClick={() => setCap(i)}>
-                      {p.label}
-                      <span>{i === 0 ? '2030 IT' : i === 1 ? 'PLN MVA' : '2035 IT'}</span>
-                    </button>
-                  ))}
-                </div>
-                <div className="ph-card" style={{ marginTop: 18 }}>
-                  <p className="muted-xs">Business as usual, location-based Scope 2</p>
-                  <p className="disp-l" style={{ fontSize: 32 }}>
-                    <span translate="no">{fmt(sim[0].r.co2, 1)}</span> <span className="b14">Mt CO₂</span>
-                  </p>
-                </div>
-                <div className="bar-list">
-                  {sim.map(({ s, r }) => (
-                    <div key={s.id}>
-                      <div className="bar-head"><span>{s.id} · {s.short}</span><span><span translate="no">{fmt(r.co2, 1)}</span> Mt</span></div>
-                      <Bar w={(r.co2 / simMax) * 100} color={SC_COLOR[s.id]} />
-                    </div>
-                  ))}
-                </div>
-                <div className="two-up">
-                  <div><p className="muted-xs">Electricity</p><p className="b15"><span translate="no">{fmt(sim[0].r.eTotal, 1)}</span> TWh</p></div>
-                  <div><p className="muted-xs">Cooling water</p><p className="b15"><span translate="no">{fmt(sim[0].r.water, 1)}</span> bn L</p></div>
-                </div>
-              </div>
-            </div>
+            <SimPhone />
           </div>
         </div>
 
@@ -346,45 +287,11 @@ export function Landing() {
               Enter PUE, WUE, grid carbon, clean-power procurement and disclosure. Gates come first, so certificates
               and missing data cannot buy a Gold rating.
             </p>
-            <Link href="/scorer/" className="btn">Score a facility</Link>
+            <Link href="/scorer/" className="btn">About the scorer</Link>
           </div>
           <div className="feature-visual">
             <div className="halo" style={{ background: 'radial-gradient(circle, #fbeec4 0, transparent 70%)' }} />
-            <div className="phone phone-sm">
-              <div className="screen pad">
-                <div className="ph-top-s"><span>Facility scorer</span><span className="muted-s">Test sites</span></div>
-                <div className="chip-row" role="group" aria-label="Test facility">
-                  {SCORER_PRESETS.map((p, i) => (
-                    <button key={p.short} type="button" className="mini-chip" aria-pressed={i === fac} onClick={() => setFac(i)}>
-                      {p.short}
-                    </button>
-                  ))}
-                </div>
-                <div className="ring" style={{ background: `conic-gradient(${ring} 0 ${sc.total ?? 0}%, #e7eee9 0 100%)` }}>
-                  <div className="ring-in">
-                    <div>
-                      <p className="disp-xl">{sc.total === null ? '–' : Math.round(sc.total)}</p>
-                      <p className="muted-xs">of 100</p>
-                    </div>
-                  </div>
-                </div>
-                <p className="ring-tier" style={{ color: tierColor }}>{sc.grade}</p>
-                <p className="muted-xs" style={{ textAlign: 'center' }}>{preset.name}</p>
-                {sc.pillars && (
-                  <div className="bar-list tight">
-                    {(['carbon', 'water', 'pue', 'governance'] as const).map((k) => (
-                      <div key={k}>
-                        <div className="bar-head small-h">
-                          <span>{k === 'pue' ? 'PUE' : k[0].toUpperCase() + k.slice(1)} ×{WEIGHTS[k]}</span>
-                          <span><span translate="no">{fmt(sc.pillars![k], 0)}</span> / 100</span>
-                        </div>
-                        <Bar w={sc.pillars![k]} color={lvl(sc.pillars![k])} h={7} />
-                      </div>
-                    ))}
-                  </div>
-                )}
-              </div>
-            </div>
+            <ScorerPhone />
           </div>
         </div>
 
@@ -396,34 +303,13 @@ export function Landing() {
               you regulate them.
             </p>
             <div className="lp-ctas left">
-              <Link href="/registry/" className="btn">Open the registry</Link>
+              <Link href="/registry/" className="btn">About the registry</Link>
               <Link href="/methodology/">Read the methodology</Link>
             </div>
           </div>
           <div className="feature-visual">
             <div className="halo" style={{ background: 'radial-gradient(circle, #d7e9f4 0, transparent 70%)' }} />
-            <div className="phone phone-sm">
-              <div className="screen pad">
-                <div className="ph-top-s"><span>Disclosure registry</span><span className="muted-s">9 sites</span></div>
-                <div className="reg-grid reg-head">
-                  <span style={{ textAlign: 'left' }}>Facility</span>
-                  {COLUMNS.map((c) => <span key={c.key}>{c.short}</span>)}
-                </div>
-                {FACILITIES.map((f) => (
-                  <div key={f.name} className="reg-grid reg-row">
-                    <span className="reg-name">{f.name}</span>
-                    {COLUMNS.map((c) => (
-                      <span key={c.key} className="reg-dot" style={dotStyle(f[c.key][0])} />
-                    ))}
-                  </div>
-                ))}
-                <div className="reg-legend">
-                  <span style={{ color: '#14804a' }}>● Published</span>
-                  <span style={{ color: '#a66400' }}>● Partial</span>
-                  <span>○ None</span>
-                </div>
-              </div>
-            </div>
+            <RegistryPhone />
           </div>
         </div>
       </section>
@@ -530,7 +416,7 @@ export function Landing() {
             ))}
           </div>
           <div className="policy-cta">
-            <Link href="/simulator/" className="btn pill forest lp-btn-lg">Run the simulator</Link>
+            <a href={SITE.appUrl} className="btn pill forest lp-btn-lg" target="_blank" rel="noopener noreferrer">Open the app</a>
             <Link href="/methodology/">See the formulas and sources</Link>
           </div>
         </div>
@@ -557,9 +443,9 @@ export function Landing() {
             <p className="b16" style={{ color: '#2e4f45', marginTop: 14, maxWidth: '34ch' }}>
               Works in any browser. No download or account needed.
             </p>
-            <Link href="/scorer/" className="btn" style={{ marginTop: 24, background: '#10221b' }}>
-              Try the scorer
-            </Link>
+            <a href={SITE.appUrl} className="btn" style={{ marginTop: 24, background: '#10221b' }} target="_blank" rel="noopener noreferrer">
+              Open the app
+            </a>
           </div>
           <div className="lp-closing-phone">
             <div className="phone phone-cut">

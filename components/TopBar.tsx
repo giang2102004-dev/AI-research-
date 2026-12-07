@@ -1,8 +1,8 @@
 'use client';
 
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useState } from 'react';
 
-// Site-wide utility bar: project label, install-as-app, light/dark theme, language.
+// Site-wide utility bar: project label, light/dark theme, language.
 // Languages use Google's website translator, loaded only when a language other than English is chosen.
 
 const LANGS: { code: string; label: string }[] = [
@@ -13,8 +13,6 @@ const LANGS: { code: string; label: string }[] = [
   { code: 'vi', label: 'VI — Tiếng Việt' },
   { code: 'fr', label: 'FR — Français' },
 ];
-
-type InstallEvent = Event & { prompt: () => Promise<void>; userChoice: Promise<{ outcome: string }> };
 
 declare global {
   interface Window {
@@ -70,12 +68,6 @@ function loadTranslator() {
   document.body.appendChild(s);
 }
 
-const PhoneIcon = () => (
-  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true">
-    <rect x="6" y="2.5" width="12" height="19" rx="2.5" />
-    <path d="M11 18.5h2" />
-  </svg>
-);
 const MoonIcon = () => (
   <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinejoin="round" aria-hidden="true">
     <path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5Z" />
@@ -97,50 +89,13 @@ const GlobeIcon = () => (
 export function TopBar() {
   const [dark, setDark] = useState(false);
   const [lang, setLang] = useState('en');
-  const [installEvt, setInstallEvt] = useState<InstallEvent | null>(null);
-  const [installed, setInstalled] = useState(false);
-  const [help, setHelp] = useState<'ios' | 'other' | null>(null);
-  const helpRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     setDark(document.documentElement.dataset.theme === 'dark');
     const l = readLang();
     setLang(l);
     if (l !== 'en') loadTranslator();
-
-    if ('serviceWorker' in navigator) navigator.serviceWorker.register('/sw.js').catch(() => {});
-    const standalone =
-      window.matchMedia('(display-mode: standalone)').matches ||
-      (navigator as Navigator & { standalone?: boolean }).standalone === true;
-    setInstalled(standalone);
-    const onPrompt = (e: Event) => {
-      e.preventDefault();
-      setInstallEvt(e as InstallEvent);
-    };
-    const onInstalled = () => {
-      setInstalled(true);
-      setInstallEvt(null);
-    };
-    window.addEventListener('beforeinstallprompt', onPrompt);
-    window.addEventListener('appinstalled', onInstalled);
-    return () => {
-      window.removeEventListener('beforeinstallprompt', onPrompt);
-      window.removeEventListener('appinstalled', onInstalled);
-    };
   }, []);
-
-  useEffect(() => {
-    if (!help) return;
-    const close = (e: MouseEvent | KeyboardEvent) => {
-      if (e instanceof KeyboardEvent ? e.key === 'Escape' : !helpRef.current?.contains(e.target as Node)) setHelp(null);
-    };
-    document.addEventListener('mousedown', close);
-    document.addEventListener('keydown', close);
-    return () => {
-      document.removeEventListener('mousedown', close);
-      document.removeEventListener('keydown', close);
-    };
-  }, [help]);
 
   const toggleTheme = () => {
     const next = !dark;
@@ -149,17 +104,6 @@ export function TopBar() {
     try {
       localStorage.setItem('gc-theme', next ? 'dark' : 'light');
     } catch {}
-  };
-
-  const install = async () => {
-    if (installEvt) {
-      await installEvt.prompt();
-      await installEvt.userChoice.catch(() => null);
-      setInstallEvt(null);
-      return;
-    }
-    const ios = /iphone|ipad|ipod/i.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
-    setHelp((h) => (h ? null : ios ? 'ios' : 'other'));
   };
 
   const changeLang = (code: string) => {
@@ -173,32 +117,6 @@ export function TopBar() {
       <div className="wrap">
         <span className="tb-badge">Academic Policy Prototype</span>
         <div className="tb-actions">
-          {!installed && (
-            <div className="tb-install" ref={helpRef}>
-              <button type="button" className="tb-btn tb-gold" onClick={install} aria-expanded={help ? true : undefined}>
-                <PhoneIcon />
-                <span className="tb-label">Install App on Phone</span>
-              </button>
-              {help && (
-                <div className="tb-help" role="dialog" aria-label="How to install">
-                  <p className="tb-help-title">Add GreenCompute to your home screen</p>
-                  {help === 'ios' ? (
-                    <ol>
-                      <li>Open this page in Safari.</li>
-                      <li>Tap the Share button (square with an arrow).</li>
-                      <li>Choose <b>Add to Home Screen</b>, then <b>Add</b>.</li>
-                    </ol>
-                  ) : (
-                    <ol>
-                      <li>Open this page in Chrome or Edge on your phone.</li>
-                      <li>Open the browser menu (⋮).</li>
-                      <li>Choose <b>Install app</b> or <b>Add to Home screen</b>.</li>
-                    </ol>
-                  )}
-                </div>
-              )}
-            </div>
-          )}
           <button type="button" className="tb-btn" onClick={toggleTheme} aria-pressed={dark}>
             {dark ? <SunIcon /> : <MoonIcon />}
             <span className="tb-label">{dark ? 'Light' : 'Dark'}</span>

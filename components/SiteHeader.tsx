@@ -2,6 +2,7 @@
 
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
+import { SITE } from '@/lib/site';
 
 export const NAV = [
   { href: '/', label: 'Home' },
@@ -35,9 +36,9 @@ export function SiteHeader() {
             </Link>
           ))}
         </nav>
-        <Link href="/simulator/" className="btn pill cta">
+        <a href={SITE.appUrl} className="btn pill cta" target="_blank" rel="noopener noreferrer">
           Open the app
-        </Link>
+        </a>
       </div>
     </header>
   );
