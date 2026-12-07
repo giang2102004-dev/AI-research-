@@ -13,7 +13,8 @@ export default function GreenComputePage() {
   return (
     <>
       <div className="wrap page-hero">
-        <h1>GreenCompute scorer</h1>
+        <p className="eyebrow">GreenCompute scorer</p>
+        <h1>Score a facility the way a regulator would</h1>
         <p className="lede">
           A proposed rating for Indonesian data centres. Gates come first, so a site cannot buy its way to Gold with
           certificates or hide behind missing data. Try your own numbers or start from an example.

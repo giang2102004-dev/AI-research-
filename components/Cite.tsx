@@ -12,7 +12,7 @@ export function Cite({ ids }: { ids: string | string[] }) {
         return (
           <span key={id}>
             {i > 0 && ', '}
-            <a href={`/sources/#${id}`} title={s ? `${s.cite}: ${s.title}` : id}>
+            <a href={`/methodology/#${id}`} title={s ? `${s.cite}: ${s.title}` : id}>
               {n || '?'}
             </a>
           </span>

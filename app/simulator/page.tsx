@@ -4,7 +4,7 @@ import { Cite } from '@/components/Cite';
 import { SCENARIOS } from '@/lib/model';
 
 export const metadata: Metadata = {
-  title: 'Scenario model',
+  title: 'Pipeline simulator',
   description:
     'Estimate electricity, Scope 2 CO₂ and cooling water for Indonesia’s AI-driven data-centre pipeline under three supply-and-cooling scenarios.',
 };
@@ -13,7 +13,8 @@ export default function ModelPage() {
   return (
     <>
       <div className="wrap page-hero">
-        <h1>Scenario model</h1>
+        <p className="eyebrow">Pipeline simulator</p>
+        <h1>What the AI-driven data-centre pipeline adds to the grid</h1>
         <p className="lede">
           Three futures for the same pipeline. Change the size, the load and any assumption, and every figure updates.
           The defaults are the values in our report.

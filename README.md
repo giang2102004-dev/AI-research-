@@ -8,10 +8,12 @@ folder of plain HTML, CSS and JS that runs on any web host.
 
 | Page | What it does |
 | --- | --- |
-| `/` | The study: issue, research question, burden estimates, hidden carbon, DPSIR, permitting gaps, GreenCompute, recommendations, limits |
-| `/model/` | Scenario model: change pipeline size, load factor, PUE, WUE and grid factor; see TWh, Mt CO₂ and water |
-| `/greencompute/` | GreenCompute v3 scorer with gates, pillars and the v2 loophole stress test |
-| `/sources/` | Numbered references, parameter status and the list of corrections from v2 |
+| `/` | Landing page (Design A): animated landscape hero with the A/B/C phone, tools, numbers |
+| `/simulator/` | Pipeline simulator: size, load factor, PUE, WUE and grid factor; TWh, Mt CO₂ and water |
+| `/scorer/` | GreenCompute v3 scorer with gates, pillars and the v2 loophole stress test |
+| `/registry/` | Disclosure registry: what nine Jakarta-area and Batam facilities publish |
+| `/report/` | The full study: issue, research question, burden, hidden carbon, DPSIR, permitting, recommendations |
+| `/methodology/` | Formulas, parameter status, corrections from v2 and numbered references |
 
 ## 1. Before you publish: edit these
 

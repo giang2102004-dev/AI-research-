@@ -27,7 +27,7 @@ export function HeroDial() {
         </div>
         <p className="dial-caption">
           <strong>{s.name}.</strong> {s.description} PUE {s.pue}, WUE {s.wue} L/kWh, grid factor {s.ef} t/MWh.{' '}
-          <Link href="/model/">Change the assumptions</Link>
+          <Link href="/simulator/">Change the assumptions</Link>
         </p>
       </div>
       <div className="dial-controls">

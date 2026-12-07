@@ -9,8 +9,8 @@ export default function NotFound() {
         <Link className="btn" href="/">
           Home
         </Link>
-        <Link className="btn ghost" href="/model/">
-          Scenario model
+        <Link className="btn ghost" href="/simulator/">
+          Simulator
         </Link>
       </div>
     </div>

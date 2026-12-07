@@ -1,52 +1,43 @@
 import Link from 'next/link';
 import { SITE } from '@/lib/site';
+import { BrandMark } from './SiteHeader';
 
 export function SiteFooter() {
   return (
     <footer className="site-footer">
       <div className="wrap">
         <div>
-          <h4>{SITE.fullTitle}</h4>
-          <p className="small" style={{ marginTop: 8 }}>
-            A student research project for {SITE.course}, {SITE.university}.
-            {SITE.team.length > 0 && <> By {SITE.team.join(', ')}.</>} All scenario figures are illustrative
-            estimates from secondary data, not measurements of real facilities. GreenCompute is a proposed
-            framework, not an existing Indonesian certification.
+          <p className="brand" style={{ fontSize: '1.15rem' }}>
+            <BrandMark size={30} />
+            GreenCompute
           </p>
-          <p className="small">Last updated {SITE.updated}.</p>
+          <p className="small" style={{ marginTop: 14 }}>
+            An independent academic proposal for Indonesia&rsquo;s Net Zero 2060 transition. Not an official
+            certification. Scenario figures are illustrative estimates from secondary data.
+          </p>
         </div>
         <div>
-          <h4>Explore</h4>
+          <h4>Tools</h4>
           <ul>
-            <li>
-              <Link href="/">The study</Link>
-            </li>
-            <li>
-              <Link href="/model/">Scenario model</Link>
-            </li>
-            <li>
-              <Link href="/greencompute/">GreenCompute score</Link>
-            </li>
-            <li>
-              <Link href="/sources/">Sources and parameters</Link>
-            </li>
+            <li><Link href="/simulator/">Pipeline simulator</Link></li>
+            <li><Link href="/scorer/">Facility scorer</Link></li>
+            <li><Link href="/registry/">Disclosure registry</Link></li>
           </ul>
         </div>
         <div>
-          <h4>Read the method</h4>
+          <h4>Research</h4>
           <ul>
-            <li>
-              <Link href="/#framework">Five-part framework</Link>
-            </li>
-            <li>
-              <Link href="/#hidden-carbon">Location vs market Scope 2</Link>
-            </li>
-            <li>
-              <Link href="/#permitting">Permitting gaps</Link>
-            </li>
-            <li>
-              <Link href="/#limits">Limitations</Link>
-            </li>
+            <li><Link href="/report/">The full study</Link></li>
+            <li><Link href="/methodology/">Formulas and sources</Link></li>
+            <li><Link href="/scorer/#tests">v2 loophole stress test</Link></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Course</h4>
+          <ul>
+            <li>{SITE.course}</li>
+            <li>{SITE.university}</li>
+            <li>{SITE.team.length > 0 ? SITE.team.join(', ') : 'GreenCompute Research Team'}</li>
             {SITE.contactEmail && (
               <li>
                 <a href={`mailto:${SITE.contactEmail}`}>Contact the team</a>
@@ -55,6 +46,10 @@ export function SiteFooter() {
           </ul>
         </div>
       </div>
+      <p className="fine">
+        Capacity: Tenggara Strategics 2026; PLN via S&amp;P Global. Grid: Ember, Climate Analytics, ESDM. Efficiency:
+        Uptime Institute, LBNL, CNDCP. Last updated {SITE.updated}.
+      </p>
     </footer>
   );
 }

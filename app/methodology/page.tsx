@@ -3,7 +3,7 @@ import { SOURCES, type Source } from '@/lib/sources';
 import { EF_PRESETS } from '@/lib/model';
 
 export const metadata: Metadata = {
-  title: 'Sources and method notes',
+  title: 'Methodology and sources',
   description: 'Every source behind the figures on this site, the status of each model parameter, and what changed from v2.',
 };
 
@@ -39,17 +39,41 @@ const CORRECTIONS = [
   ['GreenCompute v2 scoring', 'Rebuilt with gates and knockouts after four loopholes were found. See the stress test.'],
 ];
 
-export default function SourcesPage() {
+export default function MethodologyPage() {
   return (
     <>
       <div className="wrap page-hero">
-        <h1>Sources and method notes</h1>
+        <p className="eyebrow">Methodology and validity</p>
+        <h1>How every GreenCompute number is built</h1>
         <p className="lede">
-          Every number on this site traces to one of the sources below. Citation numbers in the text link here.
+          Three formulas, a gated score and published sources. Every number on this site traces to one of the sources
+          below, and citation numbers in the text link here.
         </p>
+        <div className="kpi-row">
+          <div><span className="disp-l">1,631 MW</span><span className="muted-s">2030 IT load (Tenggara Strategics)</span></div>
+          <div><span className="disp-l">≈0.76</span><span className="muted-s">tCO₂/MWh national grid, placeholder</span></div>
+          <div><span className="disp-l">≤0.975</span><span className="muted-s">tCO₂/MWh Batam, dated upper bound</span></div>
+          <div><span className="disp-l">1.5</span><span className="muted-s">Business-as-usual PUE (Uptime 2025)</span></div>
+        </div>
       </div>
 
-      <section className="section" style={{ paddingTop: 0 }}>
+      <section className="section" style={{ paddingTop: 0, borderTop: 0 }}>
+        <div className="wrap stack">
+          <h2>Calculation formulas</h2>
+          <div className="formula-cards" style={{ marginTop: 20 }}>
+            <div><p className="muted-s">Electricity, TWh a year</p><p className="b17">IT MW × 8,760 × load factor × PUE ÷ 1,000,000</p></div>
+            <div><p className="muted-s">Location-based CO₂, Mt a year</p><p className="b17">Total TWh × grid factor (tCO₂/MWh)</p></div>
+            <div><p className="muted-s">Direct cooling water, billion L a year</p><p className="b17">IT MW × 8,760 × load factor × WUE ÷ 1,000,000</p></div>
+          </div>
+          <p className="small">
+            WUE applies to IT energy and carbon to total energy, as The Green Grid and ISO/IEC 30134 define them.
+            Scenarios are illustrative, not forecasts. Totals cover operational Scope 2 and on-site cooling water only
+            (no Scope 1 diesel, no Scope 3, no water used to generate the power), so they are a lower bound.
+          </p>
+        </div>
+      </section>
+
+      <section className="section">
         <div className="wrap stack">
           <h2>Parameter status</h2>
           <div className="table-wrap">
