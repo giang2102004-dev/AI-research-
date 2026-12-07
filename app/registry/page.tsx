@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
-import { RegistryView } from '@/components/RegistryView';
+import { AppShowcase } from '@/components/AppShowcase';
+import { RegistryPhone } from '@/components/AppPhones';
 import { FACILITIES } from '@/lib/registry';
 
 export const metadata: Metadata = {
@@ -29,7 +30,16 @@ export default function RegistryPage() {
         </div>
       </div>
       <div className="wrap" style={{ paddingBottom: 48 }}>
-        <RegistryView />
+        <AppShowcase
+          phone={<RegistryPhone />}
+          title="What you can do in the registry"
+          points={[
+            'Review nine major Jakarta-area and Batam data centres in one table.',
+            'See which of five items each site publishes: PUE, WUE, site Scope 2, the basis of its renewable claim and its water source.',
+            'Open the source behind every entry.',
+            'Spot the disclosure gaps a regulator would need to close.',
+          ]}
+        />
         <p className="small" style={{ marginTop: 18 }}>
           &ldquo;Undisclosed&rdquo; means no public figure was found in the team&rsquo;s search, not that the operator
           lacks the data. Compiled December 2026; operators can send corrections to the team.
