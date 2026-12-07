@@ -11,5 +11,7 @@ export const SITE = {
   contactEmail: '', // optional, e.g. 'team@example.com'
   updated: 'December 2026',
   // Set this to your live domain after deploying (used for link previews).
-  url: 'https://example.com',
+  url: 'https://ai-research-nine-beige.vercel.app',
+  // The GreenCompute app itself. This website introduces it; every "Open the app" button links here.
+  appUrl: 'https://greencompute.ai.studio/',
 };
