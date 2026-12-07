@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://ai-research-nine-beige.vercel.app/sitemap.xml
