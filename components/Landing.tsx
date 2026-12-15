@@ -6,7 +6,7 @@ import { compute, DEFAULT_LF, fmt, SCENARIOS, type ScenarioId } from '@/lib/mode
 import { score, TEST_CASES } from '@/lib/scorer';
 import { BrandMark } from './SiteHeader';
 import { RegistryPhone, SC_COLOR, ScorerPhone, SimPhone } from './AppPhones';
-import { SITE } from '@/lib/site';
+import { Team } from './Team';
 
 const HERO_MW = 1631;
 
@@ -141,10 +141,10 @@ export function Landing() {
           operators disclose, built on Indonesia&rsquo;s own grid data.
         </p>
         <div className="lp-ctas rise" style={{ animationDelay: '0.32s' }}>
-          <a href={SITE.appUrl} className="btn lp-btn-lg" target="_blank" rel="noopener noreferrer">
-            Open the GreenCompute app
+          <a href="#tools" className="btn lp-btn-lg">
+            See what the app does
           </a>
-          <a href="#tools">See what the app does</a>
+          <a href="#team">Meet the team</a>
         </div>
 
         <p className="lp-hint rise" style={{ animationDelay: '1.2s' }}>
@@ -416,11 +416,12 @@ export function Landing() {
             ))}
           </div>
           <div className="policy-cta">
-            <a href={SITE.appUrl} className="btn pill forest lp-btn-lg" target="_blank" rel="noopener noreferrer">Open the app</a>
             <Link href="/methodology/">See the formulas and sources</Link>
           </div>
         </div>
       </section>
+
+      <Team />
 
       <section className="lp-band-wrap" style={{ paddingTop: 0 }}>
         <div className="lp-closing">
@@ -443,9 +444,6 @@ export function Landing() {
             <p className="b16" style={{ color: '#2e4f45', marginTop: 14, maxWidth: '34ch' }}>
               Works in any browser. No download or account needed.
             </p>
-            <a href={SITE.appUrl} className="btn" style={{ marginTop: 24, background: '#10221b' }} target="_blank" rel="noopener noreferrer">
-              Open the app
-            </a>
           </div>
           <div className="lp-closing-phone">
             <div className="phone phone-cut">

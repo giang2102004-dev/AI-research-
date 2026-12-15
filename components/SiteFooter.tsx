@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import { SITE } from '@/lib/site';
 import { BrandMark } from './SiteHeader';
+import { CONTACT } from '@/lib/team';
 
 export function SiteFooter() {
   return (
@@ -38,6 +39,9 @@ export function SiteFooter() {
             <li>{SITE.course}</li>
             <li>{SITE.university}</li>
             <li>{SITE.team.length > 0 ? SITE.team.join(', ') : 'GreenCompute Research Team'}</li>
+            <li>
+              Contact: {CONTACT.name}, <a href={`tel:${CONTACT.tel}`}>{CONTACT.phone}</a>
+            </li>
             {SITE.contactEmail && (
               <li>
                 <a href={`mailto:${SITE.contactEmail}`}>Contact the team</a>

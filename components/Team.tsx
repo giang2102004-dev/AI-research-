@@ -1,0 +1,94 @@
+'use client';
+
+// "Meet the team": a card per member; "Read more" opens their full introduction.
+import { useEffect, useRef, useState } from 'react';
+import { CONTACT, TEAM, type Member } from '@/lib/team';
+
+function RoundPhoto({ m }: { m: Member }) {
+  const [x, y] = m.face;
+  return (
+    <span className="tm-round" aria-hidden="true">
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img
+        src={m.photo}
+        alt=""
+        width={320}
+        height={400}
+        loading="lazy"
+        style={{ transformOrigin: `${x * 100}% ${y * 125}%` }}
+      />
+    </span>
+  );
+}
+
+export function Team() {
+  const [open, setOpen] = useState<Member | null>(null);
+  const dlg = useRef<HTMLDialogElement>(null);
+
+  useEffect(() => {
+    const d = dlg.current;
+    if (!d) return;
+    if (open && !d.open) d.showModal();
+    if (!open && d.open) d.close();
+  }, [open]);
+
+  return (
+    <section id="team" className="tm-section">
+      <div className="tm-wrap">
+        <h2 className="lp-h2">Meet the team</h2>
+        <p className="lp-sub">Three students from Vietnam, Indonesia and the Philippines, working together at National Chung Hsing University.</p>
+        <ul className="tm-grid">
+          {TEAM.map((m) => (
+            <li key={m.name} className="tm-card">
+              <RoundPhoto m={m} />
+              <h3 className="tm-name">{m.name}</h3>
+              <p className="tm-major">{m.major}</p>
+              <p className="tm-uni">{m.university}</p>
+              <p className="tm-nat">{m.nationality}</p>
+              <button type="button" className="btn tm-more" onClick={() => setOpen(m)}>
+                Read more<span className="sr-only"> about {m.name}</span>
+              </button>
+            </li>
+          ))}
+        </ul>
+        <div className="tm-contact">
+          <h3>Contact</h3>
+          <p>
+            {CONTACT.name}
+            <span aria-hidden="true"> · </span>
+            <a href={`tel:${CONTACT.tel}`}>{CONTACT.phone}</a>
+          </p>
+        </div>
+      </div>
+
+      <dialog
+        ref={dlg}
+        className="tm-dialog"
+        aria-labelledby="tm-dialog-name"
+        onClose={() => setOpen(null)}
+        onClick={(e) => {
+          if (e.target === e.currentTarget) setOpen(null);
+        }}
+      >
+        {open && (
+          <div className="tm-detail">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img className="tm-portrait" src={open.photo} alt={`Portrait of ${open.name}`} width={320} height={400} />
+            <div className="tm-detail-text">
+              <h2 id="tm-dialog-name">{open.name}</h2>
+              <p className="tm-detail-role">
+                {open.major}, {open.university} · {open.nationality}
+              </p>
+              <p className="tm-bio">{open.bio}</p>
+            </div>
+            <button type="button" className="tm-close" onClick={() => setOpen(null)} aria-label="Close">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" aria-hidden="true">
+                <path d="M6 6l12 12M18 6L6 18" />
+              </svg>
+            </button>
+          </div>
+        )}
+      </dialog>
+    </section>
+  );
+}
