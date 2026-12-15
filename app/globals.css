@@ -1552,3 +1552,29 @@ html[data-theme='dark'] .tm-nat { color: var(--leaf); }
 html[data-theme='dark'] .tm-round { border-color: var(--leaf); }
 .site-footer a[href^='tel:'],
 .tm-contact a { white-space: nowrap; }
+
+/* Hero: one prominent "Meet the team" button, and the illustration pulled up closer to it */
+.lp-hero { padding-top: 40px; }
+.lp-lede { margin-bottom: 24px !important; }
+.lp-hint { margin-top: 26px !important; }
+.lp-team-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  padding: 10px 30px 10px 12px;
+  border-radius: 999px;
+  background: var(--forest);
+  font-size: 18px;
+  box-shadow: 0 16px 34px -16px rgba(15, 61, 46, 0.75);
+  transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+}
+.lp-team-btn:hover { background: #14523d; transform: translateY(-2px); box-shadow: 0 20px 38px -16px rgba(15, 61, 46, 0.8); }
+.tm-avatars { display: inline-flex; }
+.tm-avatars .tm-round { width: 42px; height: 42px; border: 2px solid #fff; }
+.tm-avatars .tm-round + .tm-round { margin-left: -12px; }
+html[data-theme='dark'] .lp-team-btn { background: #1d6a4d; }
+html[data-theme='dark'] .tm-avatars .tm-round { border-color: #0b1712; }
+@media (prefers-reduced-motion: reduce) {
+  .lp-team-btn,
+  .lp-team-btn:hover { transition: none; transform: none; }
+}
