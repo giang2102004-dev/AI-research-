@@ -21,6 +21,17 @@ function RoundPhoto({ m }: { m: Member }) {
   );
 }
 
+// Three small round faces, for the "Meet the team" button at the top of the home page.
+export function TeamAvatars() {
+  return (
+    <span className="tm-avatars" aria-hidden="true">
+      {TEAM.map((m) => (
+        <RoundPhoto key={m.name} m={m} />
+      ))}
+    </span>
+  );
+}
+
 export function Team() {
   const [open, setOpen] = useState<Member | null>(null);
   const dlg = useRef<HTMLDialogElement>(null);

@@ -6,7 +6,7 @@ import { compute, DEFAULT_LF, fmt, SCENARIOS, type ScenarioId } from '@/lib/mode
 import { score, TEST_CASES } from '@/lib/scorer';
 import { BrandMark } from './SiteHeader';
 import { RegistryPhone, SC_COLOR, ScorerPhone, SimPhone } from './AppPhones';
-import { Team } from './Team';
+import { Team, TeamAvatars } from './Team';
 
 const HERO_MW = 1631;
 
@@ -141,10 +141,10 @@ export function Landing() {
           operators disclose, built on Indonesia&rsquo;s own grid data.
         </p>
         <div className="lp-ctas rise" style={{ animationDelay: '0.32s' }}>
-          <a href="#tools" className="btn lp-btn-lg">
-            See what the app does
+          <a href="#team" className="btn lp-btn-lg lp-team-btn">
+            <TeamAvatars />
+            Meet the team
           </a>
-          <a href="#team">Meet the team</a>
         </div>
 
         <p className="lp-hint rise" style={{ animationDelay: '1.2s' }}>
