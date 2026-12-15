@@ -7,7 +7,7 @@ export const SITE = {
   course: 'On the Path to Net Zero Transition (4208 115-1)',
   university: 'National Chung Hsing University (NCHU)',
   // Replace with your names, e.g. ['Name One', 'Name Two', 'Name Three']
-  team: [] as string[],
+  team: ['Le Nguyen Huong Giang', 'Indah Kalila Zia', 'Regan I. Santiago'] as string[],
   contactEmail: '', // optional, e.g. 'team@example.com'
   updated: 'December 2026',
   // Set this to your live domain after deploying (used for link previews).
