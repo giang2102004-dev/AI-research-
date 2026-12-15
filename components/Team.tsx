@@ -86,7 +86,26 @@ export function Team() {
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img className="tm-portrait" src={open.photo} alt={`Portrait of ${open.name}`} width={320} height={400} />
             <div className="tm-detail-text">
-              <h2 id="tm-dialog-name">{open.name}</h2>
+              <h2 id="tm-dialog-name" className="tm-detail-name">
+                <span>{open.name}</span>
+                <a
+                  className="tm-linkedin"
+                  href={open.linkedin}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={`${open.name} on LinkedIn (opens in a new tab)`}
+                >
+                  <svg viewBox="0 0 24 24" width="48" height="48" aria-hidden="true">
+                    <rect width="24" height="24" rx="3.5" fill="#0a66c2" />
+                    <circle cx="7" cy="6.9" r="1.75" fill="#fff" />
+                    <rect x="5.45" y="9.6" width="3.1" height="9.4" fill="#fff" />
+                    <path
+                      fill="#fff"
+                      d="M10.6 9.6h3v1.3c.45-.8 1.5-1.55 3.1-1.55 3.25 0 3.85 2.1 3.85 4.85V19h-3.15v-4.25c0-1.05-.05-2.45-1.55-2.45-1.5 0-1.75 1.15-1.75 2.35V19H10.6z"
+                    />
+                  </svg>
+                </a>
+              </h2>
               <p className="tm-detail-role">
                 {open.major}, {open.university} · {open.nationality}
               </p>
