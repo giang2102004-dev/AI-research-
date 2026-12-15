@@ -1578,3 +1578,14 @@ html[data-theme='dark'] .tm-avatars .tm-round { border-color: #0b1712; }
   .lp-team-btn,
   .lp-team-btn:hover { transition: none; transform: none; }
 }
+
+/* LinkedIn link beside the name in the team detail view */
+.tm-detail-name { display: flex; align-items: center; flex-wrap: wrap; gap: 6px 18px; }
+.tm-linkedin { display: inline-flex; flex: none; width: 1.15em; height: 1.15em; border-radius: 6px; transition: transform 0.2s ease, box-shadow 0.2s ease; }
+.tm-linkedin svg { width: 100%; height: 100%; display: block; }
+.tm-linkedin:hover { transform: translateY(-2px); box-shadow: 0 8px 18px -8px rgba(10, 102, 194, 0.9); }
+.tm-linkedin:focus-visible { outline: 3px solid var(--sun); outline-offset: 3px; }
+@media (prefers-reduced-motion: reduce) {
+  .tm-linkedin,
+  .tm-linkedin:hover { transition: none; transform: none; }
+}
