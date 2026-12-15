@@ -10,10 +10,8 @@ import '@fontsource/figtree/500.css';
 import '@fontsource/figtree/600.css';
 import '@fontsource/figtree/700.css';
 import './globals.css';
-import './greebo.css';
 import { SiteHeader } from '@/components/SiteHeader';
 import { SiteFooter } from '@/components/SiteFooter';
-import { Greebo } from '@/components/Greebo';
 import { TopBar } from '@/components/TopBar';
 import { SITE } from '@/lib/site';
 
@@ -63,7 +61,6 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <SiteHeader />
         <main id="main">{children}</main>
         <SiteFooter />
-        <Greebo />
       </body>
     </html>
   );
